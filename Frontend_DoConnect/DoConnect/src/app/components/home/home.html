@@ -1,0 +1,35 @@
+<div class="home-container">
+  <h1>{{ title }}</h1>
+  <p>{{ description }}</p>
+
+  <div *ngIf="!isLoggedIn" class="welcome-section">
+    <p>Please <a routerLink="/login">login</a> to view and interact with questions and answers.</p>
+  </div>
+
+  <div *ngIf="isLoggedIn" class="logged-in-content">
+    <!-- Questions and Answers Display -->
+    <div class="questions-section">
+      <h2>Recent Questions & Answers</h2>
+      <div *ngFor="let question of questions" class="question-card">
+        <h3>{{ question.questionTitle }}</h3>
+        <p>{{ question.questionText }}</p>
+
+        <!-- Answers for this question -->
+        <div class="answers-section">
+          <h4>Answers:</h4>
+          <div *ngFor="let answer of answers[question.questionsId]" class="answer">
+            <p>{{ answer.answersText }}</p>
+          </div>
+        </div>
+
+        <!-- Add Answer Form -->
+        <div class="add-answer-section">
+          <form (ngSubmit)="addAnswer(question.questionsId)" #answerForm="ngForm">
+            <textarea [(ngModel)]="newAnswerContent[question.questionsId]" name="content" placeholder="Your answer..." required></textarea>
+            <button type="submit" [disabled]="!answerForm.valid">Post Answer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

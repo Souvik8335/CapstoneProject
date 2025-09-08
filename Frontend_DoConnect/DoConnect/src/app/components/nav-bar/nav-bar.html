@@ -1,0 +1,41 @@
+
+
+
+<nav>
+  <h1><a routerLink="/">DoConnect</a></h1>
+  <ul>
+    <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+
+    <!-- Show these links only when logged in -->
+    <li *ngIf="isLoggedIn()">
+      <a routerLink="/questions" routerLinkActive="active">All Questions</a>
+    </li>
+    <li *ngIf="isLoggedIn()">
+      <a routerLink="/add-question" routerLinkActive="active">Add Question</a>
+    </li>
+
+    <!-- Show admin link only for admin users -->
+    <li *ngIf="isAdmin()">
+      <a routerLink="/admin" routerLinkActive="active">Admin Panel</a>
+    </li>
+    <li *ngIf="isAdmin()">
+      <button (click)="navigateToAdmin()" class="admin-dashboard-btn">Admin Dashboard</button>
+    </li>
+
+    <!-- Show login/register when not logged in -->
+    <li *ngIf="!isLoggedIn()">
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    </li>
+    <li *ngIf="!isLoggedIn()">
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    </li>
+
+    <!-- Show user info and logout when logged in -->
+    <li *ngIf="isLoggedIn()" class="user-info">
+      <span>Welcome, {{ currentUser?.username }} ({{ currentUser?.role }})</span>
+    </li>
+    <li *ngIf="isLoggedIn()">
+      <a (click)="logout()" style="cursor: pointer;">Logout</a>
+    </li>
+  </ul>
+</nav>

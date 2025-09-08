@@ -1,0 +1,54 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <div class="admin-content">
+    <h2>Pending Questions for Approval</h2>
+
+    <div *ngIf="pendingQuestions.length === 0" class="no-questions">
+      <p>No pending questions to review.</p>
+    </div>
+
+    <div *ngFor="let question of pendingQuestions" class="question-card">
+      <div class="question-header">
+        <h3>{{ question.questionTitle }}</h3>
+        <span class="user-info">By: {{ question.user?.username || 'Unknown User' }}</span>
+      </div>
+
+      <div class="question-content">
+        <p>{{ question.questionText }}</p>
+      </div>
+
+      <div class="question-actions">
+        <button class="approve-btn" (click)="approveQuestion(question.questionsId)">Approve</button>
+        <button class="remove-btn" (click)="removeQuestion(question.questionsId)">Remove</button>
+  </div>
+
+  <div class="admin-content">
+    <h2>Pending Answers for Approval</h2>
+
+    <div *ngIf="pendingAnswers.length === 0" class="no-answers">
+      <p>No pending answers to review.</p>
+    </div>
+
+    <div *ngFor="let answer of pendingAnswers" class="answer-card">
+      <div class="answer-header">
+        <h3>Answer to: {{ answer.question?.questionTitle || 'Unknown Question' }}</h3>
+        <span class="user-info">By: {{ answer.user?.username || 'Unknown User' }}</span>
+      </div>
+
+      <div class="answer-content">
+        <p>{{ answer.answersText }}</p>
+      </div>
+
+      <div class="answer-actions">
+        <button class="approve-btn" (click)="approveAnswer(answer.answersId)">Approve</button>
+        <button class="remove-btn" (click)="removeAnswer(answer.answersId)">Remove</button>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>

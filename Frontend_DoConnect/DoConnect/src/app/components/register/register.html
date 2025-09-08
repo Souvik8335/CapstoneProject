@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Register</h2>
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" id="floatingInput" [(ngModel)]="username" name="username" required>
+      <label for="floatingInput">Username</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" class="form-control" id="floatingPassword" [(ngModel)]="password" name="password" required>
+      <label for="floatingPassword">Password</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" class="form-control" [class.is-invalid]="!checkPasswordMatch() && confirmPassword" id="floatingConfirmPassword" [(ngModel)]="confirmPassword" name="confirmPassword" required>
+      <label for="floatingConfirmPassword">Confirm Password</label>
+      <div class="invalid-feedback" *ngIf="!checkPasswordMatch() && confirmPassword">Passwords do not match.</div>
+    </div>
+    <select class="form-select" aria-label="Default select example" [(ngModel)]="role" name="role" required>
+      <option value="">Choose your Role</option>
+      <option value="Admin">Admin</option>
+      <option value="User">User</option>
+    </select>
+    <div>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || isLoading">
+        <span *ngIf="isLoading">Registering...</span>
+        <span *ngIf="!isLoading">Register</span>
+      </button>
+    </div>
+  </form>
+  <div class="alert" [ngClass]="'alert-' + alertType" role="alert" *ngIf="showAlert">
+    {{ alertMessage }}
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="overlay"></div>
+<div class="container">
+  <h2>Login</h2>
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" id="floatingInput" placeholder=" " [(ngModel)]="username" name="username" required>
+      <label for="floatingInput">Username</label>
+    </div>
+    <div class="form-floating">
+      <input type="password" class="form-control" id="floatingPassword"  placeholder=" " [(ngModel)]="password" name="password" required>
+      <label for="floatingPassword">Password</label>
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        Login
+      </button>
+    </div>
+  </form>
+  <div class="alert" [ngClass]="'alert-' + alertType" role="alert" *ngIf="showAlert">
+    {{ alertMessage }}
+  </div>
+  <p>
+    <a class="nav-Link_active" routerLink="/register">
+      Don't have an account? Register
+    </a>
+  </p>
+</div>

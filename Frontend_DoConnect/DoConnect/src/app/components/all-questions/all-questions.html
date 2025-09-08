@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>All Questions</h2>
+  <div *ngFor="let question of questions" class="all-questions">
+    <h3>{{ question.questionTitle }}</h3>
+    <p>{{ question.questionText }}</p>
+    <div class="answers">
+      <h4>Answers:</h4>
+      <ul>
+        <li *ngFor="let answer of answers[question.questionsId]">
+          {{ answer.answersText }}
+          <button *ngIf="isAdmin" (click)="approveAnswer(answer.answersId)">Approve</button>
+        </li>
+      </ul>
+    </div>
+    <div class="add-answer">
+      <textarea [(ngModel)]="newAnswerContent[question.questionsId]" placeholder="Add your answer"></textarea>
+      <button (click)="addAnswer(question.questionsId)">Add Answer</button>
+    </div>
+  </div>
+</div>
